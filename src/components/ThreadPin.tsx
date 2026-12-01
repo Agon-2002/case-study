@@ -43,6 +43,7 @@ function MovablePin({ thread, isOpen, onOpenChange }: ThreadPinProps) {
     <PinWithThread
       thread={thread}
       point={point}
+      isOwn
       isOpen={isOpen && !isDragging}
       onOpenChange={onOpenChange}
       className={isDragging ? "cursor-grabbing" : "cursor-grab"}
@@ -55,11 +56,14 @@ type PinWithThreadProps = Omit<ThreadPinProps, "isOpen"> &
   React.HTMLAttributes<HTMLDivElement> & {
     point: Point;
     isOpen: boolean;
+    /** True for the signed-in user's own pin, which is styled differently */
+    isOwn?: boolean;
   };
 
 function PinWithThread({
   thread,
   point,
+  isOwn = false,
   isOpen,
   onOpenChange,
   ...anchorProps
@@ -85,6 +89,7 @@ function PinWithThread({
         <CommentPin
           userId={thread.comments[0]?.userId}
           corner="top-left"
+          data-own={isOwn || undefined}
           // The user id is the author's name
           aria-label={`Comment by ${thread.comments[0]?.userId ?? "unknown"}`}
         />

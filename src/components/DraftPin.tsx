@@ -50,6 +50,7 @@ export function DraftPin({ point, onCreated, onCancel }: DraftPinProps) {
         <CommentPin
           userId={userId}
           corner="top-left"
+          data-own
           aria-label="New comment"
         />
       </FloatingComposer>

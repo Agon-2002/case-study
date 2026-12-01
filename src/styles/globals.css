@@ -37,6 +37,7 @@
 /* The app has a light theme only, matching the design reference. */
 :root {
   --canvas: oklch(0.92 0.005 264);
+  --own-pin: oklch(0.62 0.19 255);
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
   --card: oklch(1 0 0);
@@ -87,6 +88,11 @@
  * screen; long threads scroll inside. On phones they open below the pin and
  * shrink to the screen width minus a 16px margin on each side.
  */
+/* Your own pins get a blue ring so they stand out from others' */
+.lb-comment-pin[data-own] {
+  background: var(--own-pin);
+}
+
 .lb-floating-thread,
 .lb-floating-composer {
   --lb-floating-thread-size: min(350px, calc(100vw - 32px));

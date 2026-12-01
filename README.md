@@ -79,6 +79,7 @@ The popover (Radix, inside Liveblocks) handles up and down. It shifts a thread t
 - If a thread or composer is open, a click on the image only closes it, so dismissing never drops a stray comment.
 - A new comment opens its thread straight away. The composer creates the thread itself with `useCreateThread` to get its id.
 - The author of a thread can drag its pin to a new spot. Other people's pins can't be moved.
+- Your own pins have a blue ring, so you can tell them from other people's.
 - Authors can edit and delete their own comments from the comment menu (built into Liveblocks).
 - A thread hides while its pin is panned off screen and comes back with it.
 
