@@ -70,7 +70,8 @@ export async function POST(request: Request) {
   const session = liveblocks.prepareSession(name, {
     userInfo: { name, browserId },
   });
-  session.allow(ROOM_ID, session.FULL_ACCESS);
+  // Full access to this one room: read, comment, edit
+  session.allow(ROOM_ID, ["*:write"]);
 
   const { status, body } = await session.authorize();
   return new NextResponse(body, { status });
